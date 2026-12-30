@@ -559,4 +559,25 @@
       .catch(function (x) { chat.pop(); pending = images; renderAttach(); $("chat-input").value = text; toast(x.message, true); })
       .then(function () { chatBusy = false; $("chat-send").disabled = false; saveChat(); renderChat(); });
   });
+
+  /* ---------- Embed code for other websites (e.g. Strikingly) ---------- */
+  (function () {
+    var box = document.getElementById("embed-code");
+    if (!box) return;
+    var shop = location.origin + "/marketplace/index.html";
+    box.value =
+      '<div style="max-width:1200px;margin:0 auto;">\n' +
+      '  <iframe src="' + shop + '?embed=1" title="PAUM African Marketplace" loading="lazy" allow="clipboard-write"\n' +
+      '    style="display:block;width:100%;height:85vh;min-height:560px;max-height:900px;border:0;border-radius:16px;background:#FCF8EE;"></iframe>\n' +
+      '  <p style="text-align:center;margin:10px 0 0;font:600 15px/1.4 Arial,sans-serif;">\n' +
+      '    <a href="' + shop + '" target="_blank" rel="noopener" style="color:#0B7A43;">Open the full PAUM store &#8599;</a></p>\n' +
+      "</div>";
+    document.getElementById("embed-link").textContent = shop;
+    var btn = document.getElementById("embed-copy");
+    btn.addEventListener("click", function () {
+      var done = function () { btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = "Copy code"; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value).then(done, function () { box.select(); document.execCommand("copy"); done(); });
+      else { box.select(); document.execCommand("copy"); done(); }
+    });
+  })();
 })();

@@ -9,8 +9,8 @@
   <link rel="icon" href="../assets/img/favicon.png">
   <link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=33">
-  <link rel="stylesheet" href="admin.css?v=33">
+  <link rel="stylesheet" href="../css/style.css?v=34">
+  <link rel="stylesheet" href="admin.css?v=34">
 </head>
 <body class="adm">
   <header class="adm-top">
@@ -130,6 +130,14 @@
           </div>
           <button class="btn btn--green" type="submit">Save settings</button>
         </form>
+        <div class="adm-card form" id="embed-card">
+          <h2>Show the store on another website</h2>
+          <p class="small muted mb-0">Paste this code into an <b>HTML / Embed</b> section of another website, such as your Strikingly site. The same products, cart, checkout and Grandpa Rakhuten appear there, and orders arrive here as usual. While the store is closed, it shows the pilot page.</p>
+          <label for="embed-code">Embed code</label>
+          <textarea id="embed-code" readonly rows="7" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;min-height:150px"></textarea>
+          <div class="btn-row"><button class="btn btn--green btn--sm" type="button" id="embed-copy">Copy code</button><a class="btn btn--outline btn--sm" id="embed-preview" target="_blank" rel="noopener" href="../marketplace/index.html?embed=1">Preview embedded store ↗</a></div>
+          <p class="small muted mb-0">Only want a button? Link to <span id="embed-link"></span></p>
+        </div>
       </section>
     </div>
   </main>
@@ -167,6 +175,6 @@
   </div>
 
   <div class="adm-toast" id="toast" role="status" hidden></div>
-  <script src="admin.js?v=33"></script>
+  <script src="admin.js?v=34"></script>
 </body>
 </html>

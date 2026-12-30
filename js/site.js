@@ -36,6 +36,17 @@
   var page = body.getAttribute("data-page") || "";
   var base = body.getAttribute("data-base") || "";
   var wa = "https://wa.me/" + CONTACT.phoneIntl;
+  // Embedded store (marketplace/?embed=1), e.g. inside the Strikingly site: no PAUM header or
+  // footer, and links to other PAUM pages open in a new tab instead of inside the frame.
+  var embedded = page === "marketplace" && /(?:^|[?&])embed=1(?:&|$)/.test(location.search);
+  if (embedded) {
+    document.documentElement.classList.add("is-embed");
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.target || a.getAttribute("href").charAt(0) === "#") return;
+      if (a.host !== location.host || a.pathname !== location.pathname) { a.target = "_blank"; a.rel = "noopener"; }
+    }, true);
+  }
 
   function navHTML() {
     return NAV.map(function (n) {
@@ -112,6 +123,10 @@
     "</div></footer>";
 
   var h = document.getElementById("site-header");
+  if (embedded) {
+    footer = '<div class="embed-foot"><a href="' + base + 'index.html" target="_blank" rel="noopener">' +
+      '<img src="' + base + 'assets/img/logo-240.jpg" alt="" width="28" height="28">PAUM African Marketplace · Pan-African Unification Movement ↗</a></div>';
+  }
   var f = document.getElementById("site-footer");
   if (h) h.outerHTML = header;
   if (f) f.outerHTML = footer;

@@ -1542,3 +1542,12 @@ html.menu-open body { overflow: visible; }
 .ancestral-hero__panel .on-page { justify-content: safe center; }
 @media (max-width: 760px) { .ancestral-hero__panel .on-page { justify-content: flex-start; } }
 .ancestral-hero__panel .on-page__label { color: var(--green-ink); }
+
+/* Embedded store (marketplace/?embed=1) inside another website, e.g. Strikingly */
+html.is-embed { scroll-padding-top: 16px; }
+html.is-embed :is(.skip-link, .topbar, .stripe--thin, .site-header, .nav-backdrop, .to-top, .read-progress) { display: none !important; }
+html.is-embed .mk-hero { padding-top: clamp(1.25rem, 4vw, 2.5rem); }
+.embed-foot { background: var(--green-ink); text-align: center; padding: .9rem 1rem; }
+.embed-foot a { display: inline-flex; align-items: center; gap: .55rem; color: var(--gold); font-weight: 700; font-size: .92rem; text-decoration: none; }
+.embed-foot a:hover { color: #FFF6DE; }
+.embed-foot img { width: 28px; height: 28px; border-radius: 50%; background: #fff; }
