@@ -89,6 +89,10 @@ server. Limits: 8 orders per hour per connection, 8 sign-in attempts per 15 minu
 Server code: `api/store.js` (public store), `api/admin.js` (Store Manager), `api/chat.js` (chatbot, including the
 shopping guide), shared code in `api/_lib/store.js` and `api/_lib/redis-tcp.js` (Redis connection, no extra packages). The dashboard is `admin/`.
 
+### Showing the store on another website (e.g. Strikingly)
+
+`marketplace/index.html?embed=1` is the same store without the PAUM header and footer, made to sit in an iframe on another site. Links to other PAUM pages open in a new tab. Copy the ready-made code from **Store Manager → Settings → Show the store on another website** and paste it into an HTML / Embed section. Products, orders and payments stay in the Store Manager; the frame is sized to the screen (85vh, 560–900px) so the cart and product windows stay visible on phones.
+
 ## Editing guide (for Steve Biko / PAUM media team)
 
 - **Navigation, phone number, email, footer:** `js/site.js` (top of file). Edit once, every page updates.
